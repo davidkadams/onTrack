@@ -1,0 +1,31 @@
+/* Minimal reset only. No component styling belongs in this file — every
+   visual choice in the app should trace back to src/theme/tokens.ts and
+   flow through the primitives in src/components/primitives/. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Safety net, not a fix: no component should ever need the page itself
+     to scroll sideways. If one overflows, this hides the symptom on
+     screen but the real fix is always making that component's content
+     shrink to its container (see RepListEditor for the pattern). */
+  overflow-x: hidden;
+}
+
+input,
+button {
+  font: inherit;
+}
